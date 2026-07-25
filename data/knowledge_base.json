@@ -1,0 +1,34 @@
+[
+  {
+    "question": "Why is my record being rejected during validation?",
+    "answer": "Check that all required fields (sku, product_name, price, currency, barcode) are present. Also verify the barcode matches the 12-13 digit pattern and currency is one of USD, EUR, or INR."
+  },
+  {
+    "question": "Why did the currency rule reject my record?",
+    "answer": "RULE-CURRENCY-01 only allows USD, EUR, and INR. If your record uses another currency like GBP, it will be flagged as unsupported. Update the record or extend the rule's allowed list."
+  },
+  {
+    "question": "How do I add a new business rule?",
+    "answer": "Add a new <rule> element to sample_business_rules.xml with a unique id, a condition (field, operator, value), and an action. The rules_engine.py will pick it up automatically on restart."
+  },
+  {
+    "question": "Why is the bulk discount rule not firing?",
+    "answer": "RULE-DISCOUNT-01 requires quantity >= 10. Check that your record includes a numeric 'quantity' field with a value of 10 or higher."
+  },
+  {
+    "question": "How do I add a new field to the label template?",
+    "answer": "Add a new key under product_fields in sample_label_template.json, specifying type, required, and any constraints like max_length, pattern, or enum."
+  },
+  {
+    "question": "What does the near expiry flag rule do?",
+    "answer": "RULE-EXPIRY-01 checks if daysToExpiry is less than 7. If true, it adds a 'SELL SOON' flag action to the record."
+  },
+  {
+    "question": "Why is the API returning a CORS error?",
+    "answer": "Make sure the FastAPI backend is running and CORSMiddleware allows your frontend origin. Restart uvicorn if you changed main.py."
+  },
+  {
+    "question": "How do I test if the backend server is running?",
+    "answer": "Visit http://127.0.0.1:8000/docs in your browser. If you see the Swagger UI, the server is running correctly."
+  }
+]

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<businessRules>
+    <rule id="RULE-DISCOUNT-01" name="Bulk Discount Rule" active="true">
+        <condition field="quantity" operator="greaterThanOrEqual" value="10"/>
+        <action type="applyDiscount" percentage="15"/>
+        <appliesTo templateRef="LBL-001"/>
+    </rule>
+
+    <rule id="RULE-EXPIRY-01" name="Near Expiry Flag" active="true">
+        <condition field="daysToExpiry" operator="lessThan" value="7"/>
+        <action type="addLabelFlag" flagText="SELL SOON"/>
+        <appliesTo templateRef="LBL-001"/>
+    </rule>
+
+    <rule id="RULE-CURRENCY-01" name="Currency Validation" active="true">
+        <condition field="currency" operator="notIn" value="USD,EUR,INR"/>
+        <action type="rejectRecord" reason="Unsupported currency"/>
+        <appliesTo templateRef="LBL-001"/>
+    </rule>
+</businessRules>

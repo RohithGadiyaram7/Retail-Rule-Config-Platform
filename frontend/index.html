@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ConfigStudio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>ConfigStudio</h1>
+    <p class="subtitle">Label Template & Business Rule Configuration Platform</p>
+
+    <div class="grid">
+        <div class="panel">
+            <h2>Validate Customer Record</h2>
+            <label>SKU</label>
+            <input id="sku" value="SKU12345">
+            <label>Product Name</label>
+            <input id="product_name" value="Organic Coffee Beans 500g">
+            <label>Price</label>
+            <input id="price" value="12.99">
+            <label>Currency</label>
+            <input id="currency" value="USD">
+            <label>Barcode</label>
+            <input id="barcode" value="123456789012">
+            <button onclick="validateRecord()">Validate Record</button>
+            <div id="validateResult"></div>
+        </div>
+
+        <div class="panel">
+            <h2>Apply Business Rules</h2>
+            <label>Quantity</label>
+            <input id="quantity" value="12">
+            <label>Days To Expiry</label>
+            <input id="daysToExpiry" value="5">
+            <label>Currency</label>
+            <input id="rulesCurrency" value="GBP">
+            <button onclick="applyRules()">Run Rules Engine</button>
+            <div id="rulesResult"></div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>Loaded Template & Rules</h2>
+        <button onclick="loadTemplate()">Load Template</button>
+        <button onclick="loadRules()">Load Rules</button>
+        <div id="infoResult"></div>
+    </div>
+
+    <script src="app.js"></script>
+
+    <div class="panel">
+        <h2>AI Troubleshooting Assistant</h2>
+        <input id="chatInput" placeholder="e.g. why is my record being rejected?">
+        <button onclick="askAssistant()">Ask</button>
+        <div id="chatResult"></div>
+    </div>
+</body>
+</html>

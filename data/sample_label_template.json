@@ -1,0 +1,18 @@
+{
+  "template_id": "LBL-001",
+  "template_name": "Retail Shelf Label - Standard",
+  "version": "1.2",
+  "product_fields": {
+    "sku": { "type": "string", "required": true, "max_length": 20 },
+    "product_name": { "type": "string", "required": true, "max_length": 60 },
+    "price": { "type": "number", "required": true, "min": 0 },
+    "currency": { "type": "string", "required": true, "enum": ["USD", "EUR", "INR"] },
+    "barcode": { "type": "string", "required": true, "pattern": "^[0-9]{12,13}$" }
+  },
+  "layout": {
+    "width_mm": 100,
+    "height_mm": 50,
+    "orientation": "landscape"
+  },
+  "business_rule_ref": "RULE-DISCOUNT-01"
+}
